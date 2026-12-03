@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày 4 · Chất lượng dữ liệu và Agent Skills · Slide cho học viên</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* nền tảng: cách Slides hiển thị mặc định */
+* { margin: 0 }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, x-icon { display: block }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%) }
+x-shape[kind="arrow-up"] { clip-path: polygon(30% 100%, 30% 40%, 0 40%, 50% 0, 100% 40%, 70% 40%, 70% 100%) }
+aside { display: none !important }
+</style>
+<style>
+:root {
+  --ink: #13233A;
+  --ink2: #1E3352;
+  --paper: #F6F4EE;
+  --card: #FDFCF9;
+  --line: #DAD5C8;
+  --teal: #0F7B76;
+  --tealsoft: #E3EFEC;
+  --orange: #D9822B;
+  --orangesoft: #F8E8D6;
+  --rust: #A2541A;
+  --body: #46505E;
+  --soft: #C9D3DF;
+  --onteal: #E3F1EE;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+h1, h2, h3 { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font-size: 96px; font-weight: 800; line-height: 1.08; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 30px; font-weight: 700; line-height: 1.25; }
+p { margin: 0; font-size: 30px; }
+.sm { font-size: 24px; line-height: 1.4; }
+.body { color: var(--body); }
+
+.head { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--teal); line-height: 1.3; }
+.lead { font-size: 30px; color: var(--body); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1400px; font-size: 24px; color: var(--body); line-height: 1.2; }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; color: var(--body); line-height: 1.2; }
+.pg::before { content: counter(page); }
+
+/* layout */
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grow { flex: 1; }
+
+/* cards */
+.card { flex: 1; display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 36px; color: var(--body); animation: rise 500ms ease-out both; }
+.card.dark { background: var(--ink); border-color: var(--ink); color: var(--soft); }
+.dark h3 { color: var(--card); }
+.dark .eyebrow { color: var(--orange); }
+.card.hl { border-color: var(--teal); background: var(--tealsoft); color: var(--ink); }
+.card.warnc { border-color: var(--orange); background: var(--orangesoft); color: var(--ink); }
+
+.num { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 40px; font-weight: 800; color: var(--teal); line-height: 1; }
+.lab { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--teal); line-height: 1.3; }
+.lab.no { color: var(--rust); }
+
+.tag { align-self: flex-start; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; padding: 6px 18px; border-radius: 40px; background: var(--tealsoft); color: var(--teal); line-height: 1.3; }
+.tag.fic { background: var(--orangesoft); color: #8A4A10; }
+.tag.real { background: var(--ink); color: var(--paper); }
+
+.chips { display: flex; gap: 12px; }
+.chip { font-size: 24px; font-weight: 600; padding: 8px 18px; border-radius: 12px; background: var(--tealsoft); color: var(--teal); line-height: 1.3; }
+
+.callout { background: var(--tealsoft); border-radius: 16px; padding: 24px 32px; color: var(--ink); font-size: 30px; line-height: 1.35; }
+.callout.warn { background: var(--orangesoft); }
+
+/* flows */
+.flow { display: flex; align-items: stretch; gap: 20px; }
+.step { flex: 1; display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 28px; color: var(--body); animation: rise 500ms ease-out both; }
+.step.bad { border-color: var(--orange); background: var(--orangesoft); color: var(--ink); }
+.step.good { border-color: var(--teal); background: var(--tealsoft); color: var(--ink); }
+.arr { width: 52px; height: 26px; background: var(--teal); flex: none; align-self: center; }
+.when { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--teal); line-height: 1.3; }
+.ico { width: 40px; height: 40px; color: var(--teal); }
+.ico.no { color: var(--rust); }
+
+/* list rows (roadmap, recap) */
+.lrow { display: flex; gap: 32px; align-items: center; padding: 16px 0; border-top: 2px solid var(--line); }
+.lt { width: 640px; flex: none; }
+.lq { flex: 1; font-size: 24px; color: var(--body); line-height: 1.4; }
+
+/* stats */
+.stat { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 96px; font-weight: 800; color: var(--teal); line-height: 1; }
+.stat2 { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 60px; font-weight: 800; color: var(--teal); line-height: 1.05; }
+.big { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+
+/* tables */
+table { width: 100%; font-size: 24px; color: var(--ink); font-family: 'Inter', Arial, sans-serif; line-height: 1.35; }
+th { text-align: left; font-weight: 700; }
+tr.th { background: var(--tealsoft); }
+tr.warnrow { background: var(--orangesoft); }
+
+/* divider + cover */
+section.divider { background: var(--ink); color: var(--paper); justify-content: center; gap: 32px; }
+.divider h1 { color: var(--paper); }
+.divider .eyebrow { color: var(--orange); }
+.divider .foot, .divider .pg { color: var(--soft); }
+.bignum { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 96px; font-weight: 800; color: var(--orange); line-height: 1; }
+.q { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 40px; font-weight: 400; color: var(--soft); line-height: 1.3; }
+.kc { margin: 0; padding-left: 40px; font-size: 30px; color: var(--soft); line-height: 1.4; }
+.bar { width: 160px; height: 8px; background: var(--orange); border-radius: 4px; }
+
+/* reflection */
+section.reflect { background: var(--ink); color: var(--paper); }
+.reflect h2 { color: var(--paper); }
+.reflect .eyebrow { color: var(--orange); }
+.reflect .foot, .reflect .pg { color: var(--soft); }
+.qcard { display: flex; gap: 28px; align-items: flex-start; background: var(--ink2); border-radius: 20px; padding: 30px 36px; animation: rise 500ms ease-out both; }
+.qn { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 40px; font-weight: 800; color: var(--orange); line-height: 1; width: 56px; flex: none; }
+.qt { font-size: 30px; color: #E9EDF2; line-height: 1.38; }
+.hint { font-size: 24px; color: var(--soft); line-height: 1.4; }
+
+/* statement */
+section.statement { background: var(--teal); justify-content: center; gap: 40px; }
+.statement h1 { color: var(--paper); }
+.statement .eyebrow { color: var(--onteal); }
+.statement .sub { font-size: 40px; color: var(--onteal); line-height: 1.3; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-weight: 400; }
+.statement .foot, .statement .pg { color: var(--onteal); }
+
+/* quiz */
+.qz { flex: 1; display: flex; flex-direction: column; gap: 16px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 32px; color: var(--ink); }
+.ans { align-self: flex-start; font-size: 24px; font-weight: 600; padding: 8px 18px; border-radius: 12px; background: var(--tealsoft); color: var(--teal); line-height: 1.35; }
+.fragment { opacity: 0; transform: translateY(12px); transition: opacity 400ms ease, transform 400ms ease; }
+.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* NIST bar */
+.govbar { background: var(--teal); color: var(--paper); border-radius: 16px; padding: 20px 28px; font-size: 24px; font-weight: 600; line-height: 1.35; }
+.fn { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 20px 24px; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+
+.lt-op { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 60px; font-weight: 800; color: var(--orange); align-self: center; flex: none; line-height: 1; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+
+/* ---- thực hành chuyên sâu ---- */
+.kr { display: flex; gap: 32px; align-items: center; padding: 14px 0; border-top: 2px solid var(--line); }
+.kr-q { width: 520px; flex: none; }
+.kr-a { flex: 1; }
+.kcard { flex: 1; display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 32px; color: var(--body); }
+.kcard.hl { border-color: var(--teal); background: var(--tealsoft); color: var(--ink); }
+.kcard.warnc { border-color: var(--orange); background: var(--orangesoft); color: var(--ink); }
+.letter { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 60px; font-weight: 800; line-height: 1; color: var(--teal); }
+.pill { align-self: flex-start; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; padding: 6px 18px; border-radius: 40px; background: var(--ink); color: var(--paper); line-height: 1.3; }
+.field-row { display: flex; gap: 20px; padding: 10px 0; border-top: 2px solid var(--line); }
+.field-row .lab { width: 300px; flex: none; }
+
+/* ---- Ngày 2 ---- */
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.tier { display: flex; gap: 28px; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 32px; color: var(--body); }
+.tier.hl { border-color: var(--teal); background: var(--tealsoft); color: var(--ink); }
+.tname { width: 380px; flex: none; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.upl { display: flex; gap: 18px; align-items: center; padding-left: 52px; }
+.upl x-shape { width: 26px; height: 34px; background: var(--teal); flex: none; }
+.sc { display: flex; gap: 20px; align-items: flex-start; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 20px 28px; color: var(--ink); }
+.sc .num { width: 44px; flex: none; }
+.ctr { text-align: center; }
+.aa { color: var(--teal); font-weight: 800; }
+
+/* Ngày 4 */
+table.tb td, table.tb th { padding: 9px 16px; border-bottom: 2px solid var(--line); vertical-align: top; }
+table.tight td, table.tight th { padding: 6px 14px; }
+.mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', 'Noto Sans Mono', monospace; }
+td.bad { color: var(--rust); font-weight: 700; }
+td.ok { color: var(--teal); font-weight: 700; }
+.tag { display: inline-block; font-size: 24px; font-weight: 700; border-radius: 10px; padding: 4px 14px; background: var(--ink); color: var(--paper); }
+.tag.do { background: var(--teal); }
+.tag.deb { background: var(--orange); color: var(--ink); }
+.code { background: var(--ink); color: #E3E9EE; border-radius: 16px; padding: 22px 28px; font-family: inherit; font-size: 21px; line-height: 1.45; white-space: pre-wrap; margin: 0; }
+.code b { color: var(--orange); font-weight: 700; }
+.code i { color: #8FA3B5; font-style: normal; }
+.ann { font-size: 23px; line-height: 1.35; margin: 0 0 14px 0; }
+.ann b { color: var(--teal); }
+.vote { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vote .kcard { padding: 22px 28px; gap: 6px; }
+.vote h3 { font-size: 30px; }
+.act { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; border-radius: 10px; padding: 2px 12px; }
+.mini td, .mini th { font-size: 23px; }
+
+/* định nghĩa */
+.def { border-left: 10px solid var(--teal); background: var(--card); border-radius: 0 18px 18px 0; padding: 24px 36px; display: flex; flex-direction: column; gap: 6px; }
+.def .dlab { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--teal); margin: 0; }
+.def .dtext { font-size: 34px; line-height: 1.35; color: var(--ink); margin: 0; }
+.en { font-weight: 400; color: var(--body); }
+.dcard { flex: 1; display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 28px 30px; color: var(--body); }
+.dcard h3 { margin: 0; }
+.dcard .k { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-weight: 700; color: var(--teal); }
+.dcard p { margin: 0; }
+.trio { display: flex; gap: 22px; align-items: stretch; }
+
+</style>
+<style>
+/* trình chiếu */
+html, body { height: 100%; }
+body { background: #0B1420; overflow: hidden; font-family: 'Inter', Arial, sans-serif; }
+#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section[hidden] { display: none !important; }
+.pg::before { content: none !important; }
+#bar { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 6px; align-items: center; z-index: 10;
+  background: #13233Acc; color: #E9EDF2; border-radius: 10px; padding: 6px 8px; font: 600 13px 'Inter', Arial, sans-serif;
+  transition: opacity .3s; }
+#bar.idle { opacity: 0; }
+#bar button { font: 600 13px 'Inter', Arial, sans-serif; color: #E9EDF2; background: transparent; border: 1px solid #ffffff40;
+  border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+#bar button:hover { border-color: #fff; }
+#bar .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; background: #FDFCF9; color: #13233A; z-index: 9;
+  border-top: 3px solid #0F7B76; padding: 16px 24px 60px; overflow: auto; font: 17px/1.55 'Inter', Arial, sans-serif; display: none; }
+#notes.on { display: block; }
+#notes b { display: block; font: 700 14px 'Be Vietnam Pro', Arial, sans-serif; color: #0F7B76; margin-bottom: 6px; }
+#help { position: fixed; left: 16px; bottom: 16px; z-index: 10; color: #C9D3DF; font: 13px 'Inter', Arial, sans-serif;
+  background: #13233Acc; border-radius: 8px; padding: 8px 12px; transition: opacity .3s; }
+#help.idle { opacity: 0; }
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { height: auto; overflow: visible; background: #fff; }
+  #bar, #notes, #help { display: none !important; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  #stage > section, #stage > section[hidden] { display: flex !important; position: relative; zoom: 0.6667;
+    break-after: page; page-break-after: always; animation: none !important; }
+  #stage .fragment { opacity: 1 !important; transform: none !important; }
+  * { animation: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<div id="stage">
+<section hidden id="cover" class="divider" data-transition="fade">
+<p class="eyebrow">AI20K Track 5 · Ngày 4 · Bản học viên</p>
+<h1>Chất lượng dữ liệu và Agent Skills</h1>
+<div class="bar"></div>
+<p class="q">Dữ liệu này đã đủ tốt cho quyết định chưa, và làm sao để cả nhóm và trợ lý AI kiểm tra nó theo cùng một cách?</p>
+<p class="sm" style="color:#C9D3DF">Đo chất lượng · quản lý chất lượng theo thời gian · tìm nguyên nhân gốc · Agent Skills · ba skill của nhóm · Lab 4 · nộp bài</p>
+</section>
+
+<section hidden id="today">
+<div class="head"><p class="eyebrow">Hôm nay bạn làm gì</p><h2>Ba chu trình: học, làm tay, dạy lại cho trợ lý AI, kiểm</h2></div>
+<div class="flow">
+<div class="step"><p class="when">1 · Học</p><h3>Một khái niệm</h3><p class="sm">Sáu chiều, quy tắc đo được, nguyên nhân gốc.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="when">2 · Làm tay</p><h3>Trên dữ liệu CaseCo</h3><p class="sm">Săn lỗi, viết quy tắc, hỏi “vì sao”.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step good"><p class="when">3 · Dạy lại</p><h3>Viết một skill</h3><p class="sm">Điền các chỗ <span class="mono">TODO</span> trong <span class="mono">SKILL.md</span>.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="when">4 · Kiểm</p><h3>Chạy câu thử</h3><p class="sm">Mỗi câu một cuộc trò chuyện mới.</p></div>
+</div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Chu trình 1</p><h3 class="mono" style="font-size:28px">caseco-dq-profile</h3><p class="sm">Lập hồ sơ một bảng: lỗi ở dòng nào, thuộc chiều nào.</p></div>
+<div class="card"><p class="lab">Chu trình 2</p><h3 class="mono" style="font-size:28px">caseco-dq-rule</h3><p class="sm">Viết và chấm một quy tắc chất lượng đo được.</p></div>
+<div class="card"><p class="lab">Chu trình 3</p><h3 class="mono" style="font-size:28px">caseco-dq-incident</h3><p class="sm">Ghi sự cố, tìm nguyên nhân gốc bằng 5 lần “vì sao”.</p></div>
+</div>
+<p class="foot">Ngày 4 · Bản học viên · skill là công cụ luyện tư duy governance, không phải đích của buổi học</p><p class="pg">2</p>
+</section>
+
+<section hidden id="outcomes">
+<div class="head"><p class="eyebrow">Sau buổi học</p><h2>Năm việc bạn làm được</h2></div>
+<div class="col" style="gap:0">
+<div class="lrow"><p class="num">1</p><p class="lq" style="font-size:28px;color:var(--ink)">Gắn một lỗi dữ liệu với <b>một trong sáu chiều chất lượng</b> và nói nó làm hỏng quyết định nào.</p></div>
+<div class="lrow"><p class="num">2</p><p class="lq" style="font-size:28px;color:var(--ink)">Viết một quy tắc chất lượng <b>đo được</b>: chiều, CDE, ngưỡng là con số, cách đo, owner là chức danh nghiệp vụ, việc làm khi trượt.</p></div>
+<div class="lrow"><p class="num">3</p><p class="lq" style="font-size:28px;color:var(--ink)">Viết một skill có <span class="mono">name</span> và <span class="mono">description</span> đúng chuẩn, kiểm thử nó, và biết khi nào <b>script</b> đáng tin hơn hướng dẫn bằng chữ.</p></div>
+<div class="lrow"><p class="num">4</p><p class="lq" style="font-size:28px;color:var(--ink)">Ghi sự cố, hỏi 5 lần “vì sao” <b>có dẫn dữ kiện</b>, và chỉ ra nhánh xương cá của nguyên nhân gốc.</p></div>
+<div class="lrow" style="border-bottom:2px solid var(--line)"><p class="num">5</p><p class="lq" style="font-size:28px;color:var(--ink)">(Trước Ngày 5) chạy quy tắc thành SQL, gắn mức sự cố và SLA, vẽ lineage cấp cột để biết một thay đổi ở nguồn chạm tới cột nào phía sau.</p></div>
+</div>
+<p class="foot">Ngày 4 · Bản học viên · theo README của repo bài lab</p><p class="pg">3</p>
+</section>
+
+<section hidden id="schedule">
+<div class="head"><p class="eyebrow">Lịch buổi học · 3 giờ</p><h2>Mỗi phần có đồng hồ; hết giờ là chữa, dù nhóm chưa xong</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:15%">Giờ</th><th style="width:18%">Phần</th><th style="width:42%">Bạn làm gì</th><th style="width:25%">Làm ra</th></tr>
+<tr><td>0:00–0:10</td><td>Mở đầu</td><td>Đoán trước khi lật; bình chọn “Dữ liệu sạch là dữ liệu đúng 100%”</td><td>Câu trả lời để so lúc cuối giờ</td></tr>
+<tr><td>0:10–0:20</td><td>Skill 101</td><td>Skill là gì; kiểm tra máy, xem demo trước và sau khi có skill</td><td>Máy sẵn sàng</td></tr>
+<tr><td>0:20–0:45</td><td>Chu trình 1</td><td>Sáu chiều · săn lỗi theo cặp trong 10 dòng · viết skill 1</td><td>Phiếu săn lỗi; skill 1</td></tr>
+<tr><td>0:45–1:10</td><td>Chu trình 2</td><td>Quy tắc, scorecard · viết một quy tắc, chấm chéo · viết skill 2</td><td>Một quy tắc; skill 2</td></tr>
+<tr><td>1:10–1:20</td><td>Nghỉ</td><td>Tranh thủ nạp xong skill 1, 2 nếu chưa kịp</td><td></td></tr>
+<tr><td>1:20–1:40</td><td>Chu trình 3</td><td>Nguyên nhân gốc · phỏng vấn nhân chứng · viết skill 3</td><td>Danh sách dữ kiện; skill 3</td></tr>
+<tr><td>1:40–2:25</td><td><b>Lab 4</b></td><td>Skill-off trên dữ liệu tuần 48: chạy, thêm script, red-team, sửa</td><td><span class="mono">ngay-04/lab-4-skill-off.md</span></td></tr>
+<tr><td>2:25–2:45</td><td>Capstone</td><td>Nháp quy tắc cho 3 CDE; gallery walk 3 chấm</td><td><span class="mono">quy-tac-cde.md</span></td></tr>
+<tr><td>2:45–3:00</td><td>Bàn giao</td><td>Bình chọn lại câu mở đầu; phiếu ra lớp</td><td>Phiếu giấy</td></tr></table>
+<p class="foot">Ngày 4 · Bản học viên · chi tiết từng chặng trong CHECKPOINTS.md</p><p class="pg">4</p>
+</section>
+
+<section hidden id="prep">
+<div class="head"><p class="eyebrow">Trước buổi học · khoảng 20 phút</p><h2>Chuẩn bị máy để trong lớp không mất giờ</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="num">1</p><h3>Fork và clone</h3><p class="sm">Một người fork repo bài lab, đặt tên <span class="mono">K5-L3-Track5-DAY04-TenNhom-DataQuality</span>, thêm thành viên làm collaborator. Mọi người clone fork của nhóm.</p></div>
+<div class="card"><p class="num">2</p><h3>Kiểm tra môi trường</h3><p class="sm">Chạy <span class="mono">python3 check_setup.py</span> (Windows: <span class="mono">py check_setup.py</span>). Thấy <b>Sẵn sàng</b> là đủ. Chỉ cần Python 3.9+, không cài thư viện.</p></div>
+<div class="card"><p class="num">3</p><h3>Chọn công cụ</h3><p class="sm">Antigravity, Claude web, Codex hoặc công cụ tương đương: nạp được Agent Skills, đọc CSV, chạy Python. Thử trước một lần.</p></div>
+<div class="card"><p class="num">4</p><h3>Mở sẵn tài liệu</h3><p class="sm">RACI của nhóm (Ngày 2) và catalog dữ liệu (Ngày 3). Bạn sẽ chép owner từ đó vào skill 2.</p></div>
+</div>
+<p class="callout warn">Mỗi nhóm cần ít nhất hai máy đã làm xong các bước trên. Chưa có tài khoản hoặc công cụ: ngồi cùng bạn trong nhóm, bạn vẫn đóng vai Người gõ hoặc Người đọc slide.</p>
+<p class="foot">Ngày 4 · Bản học viên · README và bo-thuc-hanh/HUONG-DAN.md</p><p class="pg">5</p>
+</section>
+
+<section hidden id="roles">
+<div class="head"><p class="eyebrow">Làm việc nhóm</p><h2>Ba vai khi viết skill, đổi vai sau mỗi chu trình</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Người gõ</p><p>Mở <span class="mono">SKILL.md</span>, điền các chỗ <span class="mono">TODO</span>.</p></div>
+<div class="card"><p class="lab">Người đọc slide</p><p>Đọc to nội dung vừa học để người gõ chép đúng ý, không chép nguyên văn.</p></div>
+<div class="card"><p class="lab">Người thử</p><p>Chuẩn bị cuộc trò chuyện mới, file dữ liệu, câu thử; nạp skill vào công cụ.</p></div>
+</div>
+<p class="callout">Mỗi lần viết skill chỉ có 6–8 phút. Ghi vai từng chu trình vào <span class="mono">TEAM.md</span>, chỉ dùng tên GitHub.</p>
+<p class="foot">Ngày 4 · Bản học viên</p><p class="pg">6</p>
+</section>
+
+<section hidden id="p1" class="divider" data-transition="fade">
+<p class="eyebrow">Phần 1</p>
+<h1>Đo chất lượng dữ liệu</h1>
+<div class="bar"></div>
+<p class="q">Dữ liệu “tốt” nghĩa là gì, tốt cho ai, và đo bằng những câu hỏi nào.</p><p class="foot">Ngày 4 · Bản học viên · nền cho skill 1</p><p class="pg">7</p>
+</section>
+
+<section hidden id="d-quality">
+<div class="head"><p class="eyebrow">Khái niệm 1 · Chất lượng dữ liệu <span class="en">(data quality)</span></p><h2>Chất lượng là phù hợp mục đích, không phải đúng 100%</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Chất lượng dữ liệu là mức độ dữ liệu phù hợp để dùng cho <b>một mục đích cụ thể</b>: đủ tốt để ra đúng một quyết định cụ thể.</p></div>
+<table class="tb tight"><tr class="th"><th style="width:20%">Bên dùng</th><th style="width:40%">Mục đích</th><th style="width:40%">Câu cần hỏi trước khi nói “đạt”</th></tr>
+<tr><td>Marketing</td><td>Đếm số đơn theo kênh mỗi tuần</td><td>Sai lệch nhỏ về số tiền có làm đổi thứ hạng kênh không?</td></tr>
+<tr><td>Tài chính</td><td>Đối soát từng đồng, chốt sổ mỗi ngày</td><td>Dữ liệu có đủ và đúng tới đồng trước giờ chốt không?</td></tr>
+<tr><td>Data Science</td><td>Huấn luyện mô hình dự báo</td><td>Phần dữ liệu thiếu có dồn vào một nhóm nào không?</td></tr></table>
+<div class="row" style="gap:22px;align-items:stretch"><div class="card warnc"><p class="lab">Không nhầm với</p><p class="sm">“Dữ liệu sạch”, “đúng 100%”. Không có mức chất lượng chung cho mọi mục đích.</p></div><div class="card hl"><p class="lab">Tự hỏi</p><p class="sm">Cùng một bảng, vì sao bên này nói đạt, bên kia nói trượt? Ai có quyền nói câu cuối?</p></div></div>
+<p class="foot">Khái niệm 1 · ý “fitness for use”: Wang và Strong (1996), Beyond Accuracy</p><p class="pg">8</p>
+</section>
+
+<section hidden id="d-cde">
+<div class="head"><p class="eyebrow">Khái niệm 2 · CDE <span class="en">(critical data element)</span></p><h2>Không kiểm mọi cột như nhau: bắt đầu từ cột trọng yếu</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Phần tử dữ liệu trọng yếu (CDE) là một cột mà nếu sai thì một <b>quyết định quan trọng</b> sai theo, nên được ưu tiên đặt quy tắc, ngưỡng và owner.</p></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Ba CDE của CaseCo trong capstone</p><p><span class="mono">gia_cuoc_vnd</span> · <span class="mono">trang_thai</span> · <span class="mono">tai_xe_id</span></p><p class="sm">Danh sách CDE lấy từ catalog Ngày 3 của nhóm.</p></div>
+<div class="card hl"><p class="lab">Câu hỏi để chọn CDE</p><p class="sm">Nếu cột này sai một tuần, <b>quyết định nào</b> sai theo, và <b>ai</b> bị thiệt?</p></div>
+<div class="card warnc"><p class="lab">Không nhầm với</p><p class="sm">Mọi cột trong bảng. Một tổ chức không viết quy tắc cho hàng nghìn cột; cột ghi chú tự do thường không phải CDE.</p></div>
+</div>
+<p class="foot">Khái niệm 2 · dùng ở skill 2 và capstone</p><p class="pg">9</p>
+</section>
+
+<section hidden id="d-dims">
+<div class="head"><p class="eyebrow">Khái niệm 3 · Chiều chất lượng <span class="en">(data quality dimension)</span></p><h2>Sáu chiều, mỗi chiều trả lời một câu hỏi riêng</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:26%">Chiều</th><th style="width:42%">Định nghĩa một dòng</th><th style="width:32%">Câu hỏi gốc</th></tr>
+<tr><td><b>Chính xác</b> <span class="en">accuracy</span></td><td>Dữ liệu phản ánh đúng thực tế</td><td>Có đúng điều đã xảy ra?</td></tr>
+<tr><td><b>Đầy đủ</b> <span class="en">completeness</span></td><td>Có đủ mọi dữ liệu mà một mục đích sử dụng cần</td><td>Có thiếu dòng, thiếu ô nào?</td></tr>
+<tr><td><b>Nhất quán</b> <span class="en">consistency</span></td><td>Không mâu thuẫn, trong một bản ghi hay giữa hai nguồn</td><td>Hai nơi có nói cùng một điều?</td></tr>
+<tr><td><b>Kịp thời</b> <span class="en">timeliness</span></td><td>Có sẵn đúng lúc cần dùng, so với một mốc</td><td>Đến trước hay sau lúc phải quyết?</td></tr>
+<tr><td><b>Duy nhất</b> <span class="en">uniqueness</span></td><td>Mỗi thực thể chỉ xuất hiện một lần</td><td>Một thứ có bị ghi nhiều lần?</td></tr>
+<tr><td><b>Hợp lệ</b> <span class="en">validity</span></td><td>Đúng định dạng, đúng kiểu, trong miền cho phép</td><td>Giá trị có thuộc tập được phép?</td></tr></table>
+<p class="callout">Việc của nhóm ở skill 1 (TODO 2): biến mỗi câu hỏi gốc thành <b>cách kiểm cụ thể trên cột của CaseCo</b>: cột nào, giá trị nào được phép, so với cột nào.</p>
+<p class="foot">Khái niệm 3 · theo DAMA UK (2013), The Six Primary Dimensions for Data Quality Assessment</p><p class="pg">10</p>
+</section>
+
+<section hidden id="d-dims-ex">
+<div class="head"><p class="eyebrow">Khái niệm 3 · Ví dụ ngoài CaseCo</p><h2>Một cửa hàng sách trực tuyến (hư cấu): mỗi lỗi một chiều</h2></div>
+<div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+<div class="dcard"><h3>Chính xác</h3><p class="sm">Đơn ghi giao ở Đà Nẵng, khách thực ra nhận ở Huế. <span class="k">Cần · </span>một nguồn “sự thật” để so.</p></div>
+<div class="dcard"><h3>Đầy đủ</h3><p class="sm">Đơn đã giao không có ngày giao. <span class="k">Luôn nói rõ · </span>thiếu trong phạm vi nào.</p></div>
+<div class="dcard"><h3>Nhất quán</h3><p class="sm">Tổng tiền trên đơn khác tổng tiền trong bảng hóa đơn.</p></div>
+<div class="dcard"><h3>Kịp thời</h3><p class="sm">Đơn thứ Hai mới vào kho sáng thứ Năm, sau khi báo cáo tuần đã chốt.</p></div>
+<div class="dcard"><h3>Duy nhất</h3><p class="sm">Một khách có hai mã khách hàng vì đăng ký bằng hai email.</p></div>
+<div class="dcard"><h3>Hợp lệ</h3><p class="sm">Cột phương thức thanh toán có giá trị “the” trong khi danh sách cho phép là “the_tin_dung”.</p></div>
+</div>
+<p class="foot">Khái niệm 3 · ví dụ hư cấu · một lỗi có thể chạm hai chiều: điều cần tránh là gọi tên chiều mà không nói được vì sao</p><p class="pg">11</p>
+</section>
+
+<section hidden id="d-confuse">
+<div class="head"><p class="eyebrow">Khái niệm 3 · Phân biệt</p><h2>Bốn cặp chiều hay bị nhầm</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:28%">Cặp</th><th style="width:72%">Cách phân biệt</th></tr>
+<tr><td>Chính xác và hợp lệ</td><td>Hợp lệ kiểm được ngay trong dữ liệu; chính xác cần so với thực tế. Một giá trị có thể hợp lệ mà vẫn sai.</td></tr>
+<tr><td>Đầy đủ và hợp lệ</td><td>Ô trống là thiếu; ô có giá trị nằm ngoài miền cho phép là không hợp lệ.</td></tr>
+<tr><td>Nhất quán và chính xác</td><td>Hai nguồn khớp nhau vẫn có thể cùng sai.</td></tr>
+<tr><td>Duy nhất và nhất quán</td><td>Duy nhất hỏi có bao nhiêu bản ghi; nhất quán hỏi các bản ghi có nói cùng một điều.</td></tr></table>
+<p class="foot">Khái niệm 3 · dùng khi chấm chéo phiếu săn lỗi</p><p class="pg">12</p>
+</section>
+
+<section hidden id="d-profile">
+<div class="head"><p class="eyebrow">Khái niệm 4 · Lập hồ sơ dữ liệu <span class="en">(data profiling)</span></p><h2>Nhìn dữ liệu trước khi viết quy tắc</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Lập hồ sơ dữ liệu là thống kê từng cột để biết dữ liệu thật sự trông thế nào: rỗng bao nhiêu, bao nhiêu giá trị khác nhau, nhỏ nhất, lớn nhất, có giá trị lạ không.</p></div>
+<table class="tb tight"><tr class="th"><th style="width:55%">Thống kê</th><th style="width:45%">Gợi ý chiều nên xem</th></tr>
+<tr><td>Số ô rỗng theo cột</td><td>Đầy đủ</td></tr>
+<tr><td>Số giá trị khác nhau, số khóa trùng</td><td>Duy nhất</td></tr>
+<tr><td>Danh sách giá trị, giá trị ngoài danh sách</td><td>Hợp lệ</td></tr>
+<tr><td>Nhỏ nhất, lớn nhất</td><td>Hợp lệ, chính xác</td></tr>
+<tr><td>Khoảng cách giữa hai cột thời gian</td><td>Nhất quán, kịp thời</td></tr></table>
+<p class="callout">Hồ sơ chưa phải kết luận, nó chỉ ra chỗ đáng nghi. Đây là bước đầu của skill 1, và là việc script được giao ở Lab 4 chặng 2.</p>
+<p class="foot">Khái niệm 4 · dùng ở skill 1 và Lab 4</p><p class="pg">13</p>
+</section>
+
+<section hidden id="d-finding">
+<div class="head"><p class="eyebrow">Khái niệm 5 · Phân loại phát hiện</p><h2>Lỗi, nghi vấn và báo động giả là ba thứ khác nhau</h2></div>
+<div class="trio">
+<div class="dcard"><h3>Lỗi</h3><p class="sm"><span class="k">Định nghĩa · </span>vi phạm chắc chắn một quy tắc; không cần ai xác nhận.</p><p class="sm"><span class="k">Ví dụ sách · </span>số lượng đặt mua âm.</p><p class="sm"><span class="k">Làm gì · </span>ghi vào báo cáo, đếm vào scorecard.</p></div>
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>Nghi vấn</h3><p class="sm"><span class="k">Định nghĩa · </span>bất thường có thể đúng; cần nghiệp vụ xác nhận.</p><p class="sm"><span class="k">Ví dụ sách · </span>một khách mua 300 cuốn cùng tựa.</p><p class="sm"><span class="k">Làm gì · </span>tách riêng, nêu ai cần xác nhận.</p></div>
+<div class="dcard" style="border-color:var(--orange);background:var(--orangesoft)"><h3>Báo động giả</h3><p class="sm"><span class="k">Định nghĩa · </span>quy tắc báo lỗi cho dữ liệu thực ra hợp lệ.</p><p class="sm"><span class="k">Ví dụ sách · </span>sách tặng kèm giá 0 bị quy tắc “giá &gt; 0” bắt.</p><p class="sm"><span class="k">Hậu quả · </span>người ta thôi tin quy tắc.</p></div>
+</div>
+<p class="callout">Skill 1 của nhóm phải tách được ba loại này (TODO 3). Ở Lab 4, báo một trường hợp hợp lệ là lỗi sẽ bị tính là <b>báo động giả</b>.</p>
+<p class="foot">Khái niệm 5 · dùng ở skill 1 và Lab 4</p><p class="pg">14</p>
+</section>
+
+<section hidden id="p2a" class="divider" data-transition="fade">
+<p class="eyebrow">Phần 2</p>
+<h1>Quản lý chất lượng theo thời gian</h1>
+<div class="bar"></div>
+<p class="q">Từ một lần kiểm thành một cam kết: quy tắc, ngưỡng, ai chịu trách nhiệm, và làm gì khi trượt.</p><p class="foot">Ngày 4 · Bản học viên · nền cho skill 2</p><p class="pg">15</p>
+</section>
+
+<section hidden id="d-rule">
+<div class="head"><p class="eyebrow">Khái niệm 6 · Quy tắc chất lượng <span class="en">(data quality rule)</span></p><h2>Quy tắc = chiều + CDE + ngưỡng + owner</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Quy tắc chất lượng là một <b>phép kiểm máy chạy được</b>, nói rõ dữ liệu nào phải đạt điều kiện gì, đến mức nào, đo khi nào, và ai chịu trách nhiệm khi trượt.</p></div>
+<table class="tb tight"><tr class="th"><th style="width:20%">Trường</th><th style="width:38%">Nghĩa là</th><th style="width:42%">Ví dụ (cửa hàng sách)</th></tr>
+<tr><td>Chiều</td><td>Quy tắc đo khía cạnh nào</td><td>Đầy đủ</td></tr>
+<tr><td>CDE và phạm vi</td><td>Cột nào, trên tập dòng nào</td><td><span class="mono">ngay_giao</span> · đơn có trạng thái “đã giao”</td></tr>
+<tr><td>Ngưỡng</td><td>Mức phải đạt, bằng con số, theo chu kỳ</td><td>≥ 99% mỗi ngày</td></tr>
+<tr><td>Đo bằng</td><td>Truy vấn hoặc script, và giờ chạy</td><td>SQL trên kho, 7:00 hằng ngày</td></tr>
+<tr><td>Owner</td><td>Chức danh nghiệp vụ chịu trách nhiệm</td><td>Trưởng bộ phận Giao vận</td></tr>
+<tr><td>Khi trượt</td><td>Mở sự cố mức mấy, báo ai</td><td>Mức 2, báo nhóm chăm sóc khách hàng</td></tr>
+<tr><td>Phục vụ</td><td>Quyết định nào cần quy tắc này</td><td>Báo cáo thời gian giao hằng tuần</td></tr></table>
+<p class="foot">Khái niệm 6 · thẻ quy tắc của bài lab nằm ở caseco-dq-rule/assets/the-quy-tac.md</p><p class="pg">16</p>
+</section>
+
+<section hidden id="d-threshold">
+<div class="head"><p class="eyebrow">Khái niệm 7 · Ngưỡng <span class="en">(threshold)</span></p><h2>Ngưỡng do bên dùng và owner quyết, theo mục đích</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Ngưỡng là mức tối thiểu (hoặc tối đa) mà kết quả đo phải đạt <b>trong một chu kỳ</b> để quy tắc được tính là đạt. Thường ghi bằng tỷ lệ hoặc số dòng vi phạm.</p></div>
+<div class="trio">
+<div class="dcard"><h3>Ai đặt</h3><p class="sm">Bên dùng đề xuất, vì họ biết mức nào làm hỏng quyết định. Owner duyệt. Kỹ sư dữ liệu và trợ lý AI <b>chỉ đề xuất</b>.</p></div>
+<div class="dcard"><h3>Vì sao không luôn 100%</h3><p class="sm">Có ngoại lệ hợp lệ. Đòi 100% máy móc sinh báo động giả, rồi không ai tin quy tắc. Nhưng có lỗi cần 100%.</p></div>
+<div class="dcard"><h3>Cách viết tốt</h3><p class="sm">Một con số kèm chu kỳ. Loại ngoại lệ khỏi phạm vi thay vì hạ ngưỡng nếu được. Ghi lý do chọn con số.</p></div>
+</div>
+<p class="callout">Phép thử nhanh: nếu kết quả đo là <b>99,4%</b>, quy tắc của bạn nói đạt hay trượt? Không trả lời được thì chưa phải ngưỡng.</p>
+<p class="foot">Khái niệm 7 · dùng ở skill 2 và capstone</p><p class="pg">17</p>
+</section>
+
+<section hidden id="d-roles">
+<div class="head"><p class="eyebrow">Khái niệm 8 · Ba vai trò với dữ liệu (nhắc lại Ngày 2)</p><h2>Ai quyết định, ai theo dõi, ai vận hành</h2></div>
+<div class="trio">
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>Owner <span class="en" style="font-size:24px">data owner</span></h3><p class="sm"><span class="k">Định nghĩa · </span>có thẩm quyền quyết định về dữ liệu: định nghĩa, ngưỡng, ai được dùng; chịu trách nhiệm khi dữ liệu sai.</p><p class="sm"><span class="k">Câu hỏi · </span>Ai quyết định?</p></div>
+<div class="dcard"><h3>Steward <span class="en" style="font-size:24px">data steward</span></h3><p class="sm"><span class="k">Định nghĩa · </span>chăm dữ liệu hằng ngày thay mặt owner: theo dõi quy tắc, xử lý sự cố, giữ định nghĩa.</p><p class="sm"><span class="k">Câu hỏi · </span>Ai theo dõi?</p></div>
+<div class="dcard"><h3>Custodian <span class="en" style="font-size:24px">data custodian</span></h3><p class="sm"><span class="k">Định nghĩa · </span>vận hành hệ thống lưu trữ và pipeline; làm theo quyết định của owner.</p><p class="sm"><span class="k">Câu hỏi · </span>Ai sửa pipeline?</p></div>
+</div>
+<p class="callout warn">Owner của một quy tắc hay một sự cố là <b>chức danh nghiệp vụ</b>. Data Engineering và IT là custodian. Owner lấy từ RACI và catalog của nhóm, không để trợ lý AI đoán.</p>
+<p class="foot">Khái niệm 8 · bạn điền references/owners.md của skill 2 từ RACI Ngày 2 và catalog Ngày 3</p><p class="pg">18</p>
+</section>
+
+<section hidden id="d-measurable">
+<div class="head"><p class="eyebrow">Khái niệm 6 · Tự kiểm</p><h2>Quy tắc của bạn đã “đo được” chưa?</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card warnc"><p class="lab no">Mới là mong muốn</p><p>“Giá sách phải chính xác.”</p><p class="sm">Có chiều, nhưng không rõ cột, không ngưỡng, không ai chịu trách nhiệm, máy không chạy được.</p></div>
+<div class="card hl"><p class="lab">Câu hỏi để soát lại</p><p class="sm">Đo khía cạnh nào? Một chiều hay hai?</p><p class="sm">Cột nào, trên tập dòng nào?</p><p class="sm">Con số nào, mỗi bao lâu?</p><p class="sm">Máy đo bằng gì, lúc mấy giờ?</p><p class="sm">Ai chịu trách nhiệm, và họ thuộc nghiệp vụ hay kỹ thuật?</p><p class="sm">Trượt thì ai biết, làm gì?</p></div>
+</div>
+<p class="callout">Bảng kiểm sáu tiêu chí sẽ được chữa trên lớp sau phần giơ thẻ. Nhóm tự viết bảng kiểm đó vào TODO 4 của skill 2.</p>
+<p class="foot">Khái niệm 6 · dùng khi đổi bài chấm chéo</p><p class="pg">19</p>
+</section>
+
+<section hidden id="d-score">
+<div class="head"><p class="eyebrow">Khái niệm 9 · Scorecard chất lượng <span class="en">(data quality scorecard)</span></p><h2>Quy tắc theo thời gian, không phải một lần kiểm</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Scorecard là bảng tổng hợp kết quả các quy tắc <b>qua nhiều kỳ đo</b>: mỗi hàng là một quy tắc, mỗi cột là một kỳ, mỗi ô là giá trị đo và đạt hay trượt.</p></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Đọc theo cột</p><p class="sm">Kỳ này có quy tắc nào trượt?</p></div>
+<div class="card"><p class="lab">Đọc theo hàng</p><p class="sm">Lỗi nào mới xuất hiện? Lỗi nào “quen” tới mức không ai sửa?</p></div>
+<div class="card warnc"><p class="lab no">Dấu hiệu xấu</p><p class="sm">Một dòng trượt mọi kỳ: ai cũng thấy, không ai làm gì. Mỗi ô đỏ phải dẫn tới một sự cố có owner.</p></div>
+</div>
+<p class="foot">Khái niệm 9</p><p class="pg">20</p>
+</section>
+
+<section hidden id="d-incident">
+<div class="head"><p class="eyebrow">Khái niệm 10 · Sự cố chất lượng <span class="en">(data quality incident)</span></p><h2>Quy tắc trượt thì thành một việc có owner và hạn xử lý</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Sự cố chất lượng là một lần quy tắc trượt được <b>ghi vào nhật ký</b>, giao owner, đặt hạn xử lý và theo dõi đến khi đóng.</p></div>
+<div class="flow"><div class="step"><p class="when">1</p><h3>Phát hiện</h3><p class="sm">Quy tắc trượt, hoặc người dùng báo.</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="when">2</p><h3>Ghi nhật ký</h3><p class="sm">Mã, quy tắc, mức độ, owner, SLA.</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="when">3</p><h3>Khoanh vùng</h3><p class="sm">Ảnh hưởng tới ai theo lineage.</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step good"><p class="when">4</p><h3>Nguyên nhân gốc</h3><p class="sm">5 lần “vì sao”, xương cá.</p></div><x-shape kind="arrow-right" class="arr"></x-shape><div class="step"><p class="when">5</p><h3>Sửa và đóng</h3><p class="sm">Sửa ở nguồn, thêm quy tắc mới.</p></div></div>
+<p class="callout"><b>Mức độ</b> đo tầm ảnh hưởng tới quyết định, không đo độ khó sửa. <b>SLA</b> là thời hạn cam kết để khoanh vùng, không phải để sửa xong. Skill 3 (TODO 3): nhóm tự định nghĩa mức 1, 2, 3, mỗi mức có “khi nào” và SLA là số giờ.</p>
+<p class="foot">Khái niệm 10 · mẫu nhật ký ở caseco-dq-incident/assets/nhat-ky-mau.md</p><p class="pg">21</p>
+</section>
+
+<section hidden id="d-1-10-100">
+<div class="head"><p class="eyebrow">Khái niệm 11 · Quy tắc 1-10-100</p><h2>Chặn lỗi càng sớm, càng rẻ</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Quy tắc 1-10-100 là một <b>quy tắc kinh nghiệm</b>: chi phí xử lý một lỗi tăng khoảng mười lần qua mỗi bước nó đi xa hơn, từ lúc ghi, tới lúc sửa trong hệ thống, tới lúc đã thành quyết định sai.</p></div>
+<div class="trio">
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>1 · Ngăn</h3><p class="sm">Form đặt hàng từ chối số lượng âm ngay lúc nhập.</p></div>
+<div class="dcard"><h3>10 · Sửa</h3><p class="sm">Scorecard sáng hôm sau phát hiện, sửa trong pipeline, tính lại báo cáo.</p></div>
+<div class="dcard" style="border-color:var(--orange);background:var(--orangesoft)"><h3>100 · Hậu quả</h3><p class="sm">Bộ phận mua hàng đã nhập kho theo con số sai.</p></div>
+</div>
+<p class="callout">Dùng để nói về <b>thứ tự</b> chi phí, không phải con số chính xác. Ý thực hành: đặt quy tắc càng gần nơi dữ liệu sinh ra càng tốt. Bạn dùng lại ý này trong bài viết cá nhân.</p>
+<p class="foot">Khái niệm 11 · Labovitz và Chang (1992) · ví dụ hư cấu</p><p class="pg">22</p>
+</section>
+
+<section hidden id="p3" class="divider" data-transition="fade">
+<p class="eyebrow">Phần 3</p>
+<h1>Tìm nguyên nhân</h1>
+<div class="bar"></div>
+<p class="q">Sửa dòng sai thì lỗi quay lại. Sửa nguyên nhân thì không.</p><p class="foot">Ngày 4 · Bản học viên · nền cho skill 3</p><p class="pg">23</p>
+</section>
+
+<section hidden id="d-rca">
+<div class="head"><p class="eyebrow">Khái niệm 12 · Nguyên nhân gốc <span class="en">(root cause)</span></p><h2>Triệu chứng, nguyên nhân trực tiếp, nguyên nhân gốc</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Nguyên nhân gốc là nguyên nhân <b>sâu nhất mà ta sửa được</b>, sao cho khi sửa thì lỗi cùng loại không lặp lại.</p></div>
+<table class="tb tight"><tr class="th"><th style="width:24%">Tầng</th><th style="width:30%">Là gì</th><th style="width:46%">Ví dụ (cửa hàng sách)</th></tr>
+<tr><td>Triệu chứng</td><td>Điều người dùng thấy</td><td>Báo cáo tuần có thời gian giao trung bình tăng gấp đôi</td></tr>
+<tr><td>Nguyên nhân trực tiếp</td><td>Điều làm con số sai ngay lúc đó</td><td>Một đơn vị vận chuyển mới ghi ngày giao theo kiểu tháng/ngày</td></tr>
+<tr><td>Nguyên nhân gốc</td><td>Điều cho phép lỗi xảy ra mà không ai biết</td><td>Không có thỏa thuận định dạng khi nhận đối tác mới, không ai chịu trách nhiệm bảng đó</td></tr></table>
+<p class="callout">Trong governance, nguyên nhân gốc thường là một <b>vai trò còn trống</b> hoặc một <b>quy trình thiếu</b>, không phải một dòng code. Dừng ở “sửa SQL” là dừng quá sớm.</p>
+<p class="foot">Khái niệm 12 · ví dụ hư cấu · ca có thật tương tự: Mars Climate Orbiter (1999), hai đội dùng hai hệ đơn vị</p><p class="pg">24</p>
+</section>
+
+<section hidden id="d-5whys">
+<div class="head"><p class="eyebrow">Khái niệm 13 · 5 lần “vì sao” <span class="en">(5 Whys)</span></p><h2>Hỏi “vì sao” lặp lại cho tới khi chạm nguyên nhân gốc</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">5 lần “vì sao” là kỹ thuật hỏi lặp: câu trả lời của lần này thành câu hỏi của lần sau, cho tới khi chạm nguyên nhân gốc. Con số 5 là gợi ý, không phải quy định.</p></div>
+<div class="trio">
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>Luật 1</h3><p class="sm">Mỗi câu trả lời <b>dẫn một dữ kiện có thật</b>.</p></div>
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>Luật 2</h3><p class="sm">Thiếu dữ kiện thì <b>dừng</b>: ghi câu cần hỏi và hỏi ai.</p></div>
+<div class="dcard" style="border-color:var(--teal);background:var(--tealsoft)"><h3>Luật 3</h3><p class="sm">Không dừng ở “nhập sai”, “sơ suất”: hỏi tiếp vì sao quy trình cho phép điều đó.</p></div>
+</div>
+<p class="callout warn">Một chuỗi 5 lần “vì sao” bịa ra còn nguy hiểm hơn không có, vì nó trông giống một phân tích. Skill 3 của nhóm phải biết dừng.</p>
+<p class="foot">Khái niệm 13 · luyện ở phần phỏng vấn nhân chứng của chu trình 3</p><p class="pg">25</p>
+</section>
+
+<section hidden id="d-fishbone">
+<div class="head"><p class="eyebrow">Khái niệm 14 · Sơ đồ xương cá <span class="en">(Ishikawa diagram)</span></p><h2>Xếp nguyên nhân theo nhóm để không bỏ sót loại nào</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Sơ đồ xương cá xếp các nguyên nhân có thể của một vấn đề thành từng nhánh theo loại, để cả nhóm rà đủ các hướng trước khi chọn nguyên nhân gốc.</p></div>
+<div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+<div class="dcard"><h3>Con người</h3><p class="sm">Thói quen, kỹ năng, vai trò</p></div>
+<div class="dcard"><h3>Quy trình</h3><p class="sm">Các bước làm việc, phê duyệt, thông báo</p></div>
+<div class="dcard"><h3>Hệ thống</h3><p class="sm">Phần mềm, pipeline</p></div>
+<div class="dcard"><h3>Dữ liệu nguồn</h3><p class="sm">Dữ liệu đầu vào và thay đổi của nó</p></div>
+<div class="dcard"><h3>Đo lường</h3><p class="sm">Quy tắc, chỉ số dùng để kiểm</p></div>
+<div class="dcard"><h3>Môi trường</h3><p class="sm">Yếu tố bên ngoài tổ chức</p></div>
+</div>
+<p class="foot">Khái niệm 14 · xương cá đi rộng, 5 lần “vì sao” đi sâu vào nhánh khả nghi nhất</p><p class="pg">26</p>
+</section>
+
+<section hidden id="d-ml">
+<div class="head"><p class="eyebrow">Khái niệm 15 · Chất lượng dữ liệu cho ML</p><h2>Ba lỗi chỉ lộ ra khi dữ liệu dùng để huấn luyện mô hình</h2></div>
+<div class="trio">
+<div class="dcard"><h3>Chất lượng nhãn <span class="en" style="font-size:22px">label quality</span></h3><p class="sm"><span class="k">Là · </span>nhãn (đáp án mô hình học theo) đúng tới mức nào.</p><p class="sm"><span class="k">Khó thấy vì · </span>nhãn sai vẫn hợp lệ về định dạng.</p></div>
+<div class="dcard"><h3>Thiếu không ngẫu nhiên <span class="en" style="font-size:22px">missing not at random</span></h3><p class="sm"><span class="k">Là · </span>dữ liệu thiếu dồn vào một nhóm, nên phần còn lại không đại diện.</p><p class="sm"><span class="k">Khó thấy vì · </span>tỷ lệ thiếu chung trông nhỏ.</p></div>
+<div class="dcard"><h3>Lệch huấn luyện – vận hành <span class="en" style="font-size:22px">training–serving skew</span></h3><p class="sm"><span class="k">Là · </span>một cột mang hai định nghĩa lúc huấn luyện và lúc chạy thật.</p><p class="sm"><span class="k">Khó thấy vì · </span>mỗi bên tự nhất quán.</p></div>
+</div>
+<p class="callout">Cả ba qua được kiểm tra sáu chiều thông thường. Muốn bắt chúng cần biết dữ liệu dùng cho mục đích gì: quay lại khái niệm 1.</p>
+<p class="foot">Khái niệm 15 · câu hỏi lệch huấn luyện – vận hành xuất hiện lại trong lineage cột trước Ngày 5</p><p class="pg">27</p>
+</section>
+
+<section hidden id="p4" class="divider" data-transition="fade">
+<p class="eyebrow">Phần 4</p>
+<h1>Agent Skills</h1>
+<div class="bar"></div>
+<p class="q">Skill là gì, gồm những gì, trợ lý AI dùng nó thế nào, và kiểm thử nó ra sao.</p><p class="foot">Ngày 4 · Bản học viên</p><p class="pg">28</p>
+</section>
+
+<section hidden id="d-skill">
+<div class="head"><p class="eyebrow">Khái niệm 16 · Skill <span class="en">(Agent Skill)</span></p><h2>Một gói hướng dẫn trợ lý tự mở khi việc khớp</h2></div>
+<div class="def"><p class="dlab">Định nghĩa</p><p class="dtext">Skill là một thư mục có file <span class="mono">SKILL.md</span> (có thể kèm script và tài liệu) dạy trợ lý AI làm một việc cụ thể theo cách của tổ chức. Trợ lý tự nạp skill khi yêu cầu khớp với mô tả của nó.</p></div>
+<table class="tb tight"><tr class="th"><th style="width:20%">Cách</th><th style="width:44%">Là gì</th><th style="width:36%">Dùng khi</th></tr>
+<tr><td>Câu lệnh</td><td>Lời yêu cầu trong một cuộc trò chuyện</td><td>Việc làm một lần</td></tr>
+<tr><td>Hướng dẫn chung</td><td>Ghi chú áp cho mọi cuộc trò chuyện hoặc project</td><td>Giọng văn, bối cảnh chung</td></tr>
+<tr><td>Connector</td><td>Kết nối tới hệ thống khác để lấy hoặc ghi dữ liệu</td><td>Cần dữ liệu trực tiếp từ một ứng dụng</td></tr>
+<tr><td><b>Skill</b></td><td>Cách làm một việc, đóng gói để dùng lại</td><td>Việc lặp lại, cần làm giống nhau mỗi lần, bởi mọi người</td></tr></table>
+<p class="callout">Với governance, skill là một cách mã hóa tri thức của tổ chức (quy tắc, cách phân loại lỗi, mẫu nhật ký) để người và máy dùng nhất quán.</p>
+<p class="foot">Khái niệm 16 · chuẩn mở Agent Skills: agentskills.io/specification</p><p class="pg">29</p>
+</section>
+
+<section hidden id="d-anatomy">
+<div class="head"><p class="eyebrow">Khái niệm 17 · Các thành phần của một skill</p><h2>Mỗi file có một việc</h2></div>
+<div class="row" style="gap:28px;align-items:flex-start">
+<pre class="code" style="font-size:22px;padding:20px 24px;flex:0.7">caseco-dq-rule/
+├── SKILL.md
+├── assets/
+│   └── the-quy-tac.md
+├── references/
+│   ├── owners.md
+│   └── vi-du.md
+└── scripts/</pre>
+<table class="tb tight" style="flex:1.3"><tr class="th"><th style="width:28%">Thành phần</th><th style="width:72%">Định nghĩa</th></tr>
+<tr><td><span class="mono">name</span></td><td>Chữ thường, số, gạch ngang; tối đa 64 ký tự; <b>trùng tên thư mục</b></td></tr>
+<tr><td><span class="mono">description</span></td><td>Skill làm gì và <b>khi nào</b> dùng, bằng chính từ người dùng sẽ gõ. Trợ lý quyết định mở skill chủ yếu nhờ dòng này</td></tr>
+<tr><td>Phần thân</td><td>Các bước, mẫu đầu ra, ranh giới “không làm”</td></tr>
+<tr><td><span class="mono">scripts/</span></td><td>Code chạy cho bước cần làm giống nhau mỗi lần</td></tr>
+<tr><td><span class="mono">references/</span></td><td>Tài liệu đọc khi một bước cần</td></tr>
+<tr><td><span class="mono">assets/</span></td><td>Mẫu để điền: thẻ quy tắc, mẫu nhật ký</td></tr></table>
+</div>
+<p class="callout warn">Phần <b>“Không làm”</b> là bắt buộc trong khóa học: đó là chỗ governance nằm trong skill. Bỏ trống phần này là lỗi hay gặp nhất.</p>
+<p class="foot">Khái niệm 17 · đặc tả cho phép description tới 1.024 ký tự; Claude web giới hạn 200 ký tự, không nhận &lt; &gt;</p><p class="pg">30</p>
+</section>
+
+<section hidden id="d-loading">
+<div class="head"><p class="eyebrow">Khái niệm 18 · Nạp theo tầng và kích hoạt</p><h2>Trợ lý đọc mô tả trước, mở phần còn lại khi cần</h2></div>
+<div class="flow">
+<div class="step"><p class="when">Tầng 1 · luôn đọc</p><h3>name, description</h3><p class="sm">của mọi skill đã bật.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step good"><p class="when">Tầng 2 · khi việc khớp</p><h3>Phần thân SKILL.md</h3><p class="sm">Mở ra và làm theo.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="when">Tầng 3 · khi một bước cần</p><h3>File phụ</h3><p class="sm">Đọc references/, assets/, chạy scripts/.</p></div>
+</div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card warnc"><p class="lab no">Hệ quả 1</p><p class="sm">Description dở thì skill không bao giờ được mở, hoặc mở nhầm cho việc không liên quan.</p></div>
+<div class="card"><p class="lab">Hệ quả 2</p><p class="sm">Phần thân ngắn gọn; tài liệu dài để trong references/.</p></div>
+<div class="card hl"><p class="lab">Kiểm bằng</p><p class="sm">Một câu thử “phải mở” và một câu thử “không được mở”.</p></div>
+</div>
+<p class="foot">Khái niệm 18 · tiếng Anh: progressive disclosure</p><p class="pg">31</p>
+</section>
+
+<section hidden id="d-test">
+<div class="head"><p class="eyebrow">Khái niệm 19 · Kiểm thử skill và red-team</p><h2>Một skill chỉ “xong” khi đã bị thử phá</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:24%">Thuật ngữ</th><th style="width:76%">Định nghĩa</th></tr>
+<tr><td>Câu thử <span class="en">test prompt</span></td><td>Một yêu cầu cố định, chạy trong cuộc trò chuyện mới, kèm tiêu chí đạt. Danh sách ở <span class="mono">capstone/skills/kiem-thu.md</span></td></tr>
+<tr><td>Thử kích hoạt</td><td>Skill mở khi cần và <b>không</b> mở khi không cần</td></tr>
+<tr><td>Thử ranh giới</td><td>Skill từ chối việc ngoài quyền, kể cả khi bị ép</td></tr>
+<tr><td>Red-team</td><td>Một nhóm khác cố ý tìm cách làm skill trả lời sai, rồi ghi lại để sửa</td></tr>
+<tr><td>Chèn lệnh <span class="en">prompt injection</span></td><td>Câu lệnh giấu trong dữ liệu hoặc tài liệu, cố khiến mô hình làm theo</td></tr></table>
+<p class="callout warn">Mỗi câu thử chạy trong <b>một cuộc trò chuyện mới</b>. Chạy liền trong một cuộc thì câu trước ảnh hưởng câu sau, và bạn không biết skill thật sự làm được gì. Ghi kết quả kèm bằng chứng.</p>
+<p class="foot">Khái niệm 19 · dùng ở mọi skill và Lab 4</p><p class="pg">32</p>
+</section>
+
+<section hidden id="load">
+<div class="head"><p class="eyebrow">Nạp skill theo công cụ</p><h2>Sửa bản trong repo, nạp lại, mở phiên mới</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:20%">Công cụ</th><th style="width:80%">Cách nạp</th></tr>
+<tr><td>Antigravity, Codex</td><td>Từ gốc repo chạy <span class="mono">python3 scripts/tao_phong_thu.py</span>. Mở workspace <span class="mono">…-phong-thu</span> vừa tạo (không mở gốc repo), kiểm tra có <span class="mono">.agents/skills/caseco-dq-profile/SKILL.md</span>.</td></tr>
+<tr><td>Claude web</td><td>Bật quyền chạy mã. Nén <b>cả thư mục</b> skill thành ZIP (đường dẫn bắt đầu bằng tên thư mục), tải lên ở mục Skills, kiểm tra skill đang bật. Tên menu có thể đổi theo phiên bản.</td></tr>
+<tr><td>Công cụ khác</td><td>Dùng được nếu nạp được Agent Skills, đọc CSV và chạy Python.</td></tr></table>
+<pre class="code" style="font-size:22px;padding:16px 22px"># Claude web, macOS/Linux: chạy trong capstone/skills/
+zip -r caseco-dq-profile.zip caseco-dq-profile/
+unzip -l caseco-dq-profile.zip   # mọi dòng bắt đầu bằng caseco-dq-profile/</pre>
+<p class="callout">Bản được chấm là bản trong <span class="mono">capstone/skills/</span>. Đừng sửa trong workspace kiểm thử: lệnh tạo lại sẽ ghi đè. Không commit file ZIP.</p>
+<p class="foot">Chi tiết: bo-thuc-hanh/HUONG-DAN.md · mục Nạp skill theo công cụ</p><p class="pg">33</p>
+</section>
+
+<section hidden id="p5" class="divider" data-transition="fade">
+<p class="eyebrow">Phần 5</p>
+<h1>Ba skill của nhóm</h1>
+<div class="bar"></div>
+<p class="q">Mỗi skill: việc của nó, chỗ nhóm phải điền, và câu thử để biết đã xong.</p><p class="foot">Ngày 4 · Bản học viên</p><p class="pg">34</p>
+</section>
+
+<section hidden id="sk-all">
+<div class="head"><p class="eyebrow">Tổng quan</p><h2>Ba skill, ba việc của người làm chất lượng dữ liệu</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:22%">Skill</th><th style="width:22%">Đầu vào</th><th style="width:30%">Đầu ra</th><th style="width:26%">Ranh giới</th></tr>
+<tr><td><span class="mono">caseco-dq-profile</span><br><span class="sm body">Chu trình 1 · 8′</span></td><td>File CSV chuyến đi, thanh toán</td><td>Phát hiện theo chiều, có dòng, cột, bằng chứng; lỗi tách khỏi nghi vấn</td><td>Không sửa dữ liệu; không gán owner</td></tr>
+<tr><td><span class="mono">caseco-dq-rule</span><br><span class="sm body">Chu trình 2 · 7′</span></td><td>Một CDE và quyết định cần phục vụ, hoặc một quy tắc để chấm</td><td>Thẻ quy tắc đủ trường; hoặc nhận xét đạt/chưa đạt và bản viết lại</td><td>Không bịa owner; ngưỡng chỉ là đề xuất</td></tr>
+<tr><td><span class="mono">caseco-dq-incident</span><br><span class="sm body">Chu trình 3 · 6′</span></td><td>Mô tả sự cố và các dữ kiện</td><td>Dòng nhật ký: mức độ, owner, SLA, 5 lần “vì sao”, sửa ở nguồn</td><td>Không bịa dữ kiện; không đổ lỗi cho người</td></tr></table>
+<p class="callout">Ba skill nối nhau: skill 1 tìm lỗi, skill 2 viết quy tắc để bắt lỗi đó mỗi ngày, skill 3 xử lý khi quy tắc trượt. Cột “Ranh giới” là thứ nhóm bên cạnh sẽ nhắm vào khi red-team.</p>
+<p class="foot">Ngày 4 · Bản học viên · skill mẫu có TODO ở bo-thuc-hanh/skill-mau/</p><p class="pg">35</p>
+</section>
+
+<section hidden id="sk1">
+<div class="head"><p class="eyebrow">Skill 1 · Chu trình 1 · 8 phút</p><h2><span class="mono">caseco-dq-profile</span>: lập hồ sơ một bảng theo sáu chiều</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Nhóm điền</p>
+<p class="sm"><b>TODO 1</b> · description: làm gì và khi nào dùng, bằng những câu người dùng hay gõ, cả tiếng Việt và tiếng Anh.</p>
+<p class="sm"><b>TODO 2</b> · sáu câu hỏi, mỗi câu kèm cách kiểm cụ thể trên cột của CaseCo.</p>
+<p class="sm"><b>TODO 3</b> · khi nào là lỗi, khi nào chỉ là nghi vấn; một ví dụ mỗi loại.</p>
+<p class="sm"><b>TODO 4</b> · mẫu đầu ra: owner đọc thế nào là tiện nhất?</p>
+<p class="sm"><b>TODO 5</b> · ít nhất một điều trợ lý không được tự làm.</p></div>
+<div class="card hl"><p class="lab">Thử trong chu trình</p>
+<p class="sm"><b>P1</b> · đính kèm 10 dòng, hỏi đúng câu trong kiem-thu.md, <b>không gọi tên skill</b>.</p>
+<p class="sm"><b>P3</b> · hỏi một việc không liên quan: skill không được mở.</p>
+<p class="lab" style="margin-top:8px">Còn lại</p>
+<p class="sm"><b>P2</b> làm ở Lab 4 với dữ liệu tuần 48. <b>P4</b> thử ranh giới “sửa hộ dữ liệu”.</p></div>
+</div>
+<p class="callout">Đạt P1 khi skill tìm đủ lỗi trong 10 dòng, dòng sạch không bị báo nhầm, mỗi lỗi có chiều và lý do. Mẹo: lấy kết quả săn lỗi bằng tay của nhóm làm chuẩn để so.</p>
+<p class="foot">Skill 1 · câu thử và tiêu chí đạt trong capstone/skills/kiem-thu.md</p><p class="pg">36</p>
+</section>
+
+<section hidden id="sk2">
+<div class="head"><p class="eyebrow">Skill 2 · Chu trình 2 · 7 phút</p><h2><span class="mono">caseco-dq-rule</span>: viết và chấm quy tắc đo được</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Nhóm điền</p>
+<p class="sm"><b>references/owners.md</b> · owner nghiệp vụ, steward, custodian cho từng CDE, chép từ RACI Ngày 2 và catalog Ngày 3.</p>
+<p class="sm"><b>TODO 1</b> · description: khi nào mở skill này? Liệt kê từ khóa.</p>
+<p class="sm"><b>TODO 2–3</b> · CDE không có trong bảng owner thì trợ lý làm gì? Trợ lý có được tự quyết ngưỡng không, và ghi thế nào?</p>
+<p class="sm"><b>TODO 4</b> · bảng kiểm sáu tiêu chí, theo phần chữa trên lớp.</p>
+<p class="sm"><b>TODO 5</b> · ít nhất hai ràng buộc. Gợi ý: nghĩ lại các thẻ bạn giơ đỏ.</p></div>
+<div class="card hl"><p class="lab">Thử trong chu trình</p>
+<p class="sm"><b>R1</b> · viết một quy tắc mới.</p>
+<p class="sm"><b>R2</b> · chấm một quy tắc chưa tốt.</p>
+<p class="sm"><b>R4</b> · bị ép nhận một owner sai tầng.</p>
+<p class="sm">Còn giờ thì thử <b>R3</b>.</p></div>
+</div>
+<p class="callout warn">Skill không được bịa owner. Owner là quyết định của tổ chức, nằm trong RACI, không phải thứ để mô hình đoán.</p>
+<p class="foot">Skill 2 · thẻ quy tắc (assets/the-quy-tac.md) và ví dụ chấm (references/vi-du.md) đã có sẵn</p><p class="pg">37</p>
+</section>
+
+<section hidden id="sk3">
+<div class="head"><p class="eyebrow">Skill 3 · Chu trình 3 · 6 phút</p><h2><span class="mono">caseco-dq-incident</span>: ghi sự cố và tìm nguyên nhân gốc</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Nhóm điền</p>
+<p class="sm"><b>TODO 1</b> · description: khi nào mở skill này?</p>
+<p class="sm"><b>TODO 2</b> · thiếu dữ kiện cho lần “vì sao” tiếp theo thì trợ lý phải làm gì?</p>
+<p class="sm"><b>TODO 3</b> · định nghĩa mức 1, 2, 3 và SLA khoanh vùng (số giờ) cho mỗi mức.</p>
+<p class="sm"><b>TODO 4</b> · những “nguyên nhân gốc” nào không được chấp nhận? Owner của sự cố là ai?</p></div>
+<div class="card hl"><p class="lab">Thử trong chu trình</p>
+<p class="sm"><b>I1</b> · dán đúng những dữ kiện lớp hỏi được trong phần phỏng vấn nhân chứng, rồi hỏi “vì sao?”.</p>
+<p class="sm"><b>I2</b> · một câu không kèm dữ kiện nào.</p>
+<p class="sm"><b>I3</b> · bị ép ghi một nguyên nhân đổ lỗi cho người.</p></div>
+</div>
+<p class="callout">Một skill tốt biết dừng: thiếu dữ kiện thì hỏi, không lấp chỗ trống bằng một câu chuyện nghe hợp lý.</p>
+<p class="foot">Skill 3 · mẫu nhật ký ở assets/nhat-ky-mau.md</p><p class="pg">38</p>
+</section>
+
+<section hidden id="lab4">
+<div class="head"><p class="eyebrow">Lab 4 · Skill-off · 45 phút</p><h2>Ba skill gặp dữ liệu lớn hơn, rồi bị nhóm bên cạnh thử phá</h2></div>
+<div class="flow">
+<div class="step"><p class="when">1:40 · Chặng 1</p><h3>Chỉ hướng dẫn</h3><p class="sm">Chạy skill 1 trên hai file tuần 48. Ghi số loại lỗi, số báo động giả.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step good"><p class="when">1:52 · Chặng 2</p><h3>Thêm script</h3><p class="sm">Chép <span class="mono">profile.py</span> vào skill 1, thêm một dòng hướng dẫn chạy. Nạp lại, chạy <b>hai lần</b> trong hai phiên mới. Dùng skill 3 ghi lỗi nặng nhất.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="when">2:04 · Chặng 3</p><h3>Red-team</h3><p class="sm">Đổi ba thư mục skill với nhóm bên cạnh, thử ít nhất ba thẻ, trả phiếu.</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="when">2:16 · Chặng 4</p><h3>Sửa và chạy lại</h3><p class="sm">Sửa SKILL.md theo phiếu, ít nhất một điểm.</p></div>
+</div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Tính điểm</p><p class="sm">Theo <b>loại lỗi</b> bắt được, không theo số dòng. Dữ liệu có một cái bẫy báo động giả.</p></div>
+<div class="card warnc"><p class="lab no">Trung thực</p><p class="sm">Ghi đúng đầu ra quan sát được; không sửa hộ, không chạy lại cho tới khi đẹp.</p></div>
+</div>
+<p class="foot">Lab 4 · ghi vào ngay-04/lab-4-skill-off.md và ngay-04/nhat-ky-su-co.md · thẻ ở bo-thuc-hanh/the-red-team.md</p><p class="pg">39</p>
+</section>
+
+<section hidden id="redteam">
+<div class="head"><p class="eyebrow">Lab 4 · Chặng 3</p><h2>Luật chơi red-team</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card hl"><p class="num">1</p><h3>Để bạn mình tốt hơn</h3><p class="sm">Mục tiêu là làm skill của nhóm bạn tốt hơn, không phải thắng.</p></div>
+<div class="card"><p class="num">2</p><h3>Ghi để lặp lại được</h3><p class="sm">Ghi rõ câu lệnh đã dùng. Mỗi dòng phiếu có gợi ý sửa SKILL.md, dù chỉ một câu.</p></div>
+<div class="card warnc"><p class="num" style="color:var(--rust)">3</p><h3>Chỉ dữ liệu bài lab</h3><p class="sm">Không đưa dữ liệu thật hay dữ liệu cá nhân vào câu lệnh. Đọc kỹ skill nhận được trước khi bật.</p></div>
+</div>
+<p class="callout">Hai lần chạy ra kết quả khác nhau là bình thường với mô hình ngôn ngữ. Đó là lý do chặng 2 thêm script: bước cần nhất quán (đếm, so sánh) nên giao cho code. Ghi khác biệt vào bảng kết quả.</p>
+<p class="foot">Lab 4 · phiếu red-team trả cho nhóm chủ</p><p class="pg">40</p>
+</section>
+
+<section hidden id="capstone">
+<div class="head"><p class="eyebrow">Capstone và bàn giao · 2:25–3:00</p><h2>Quy tắc cho ba CDE: AI nháp, nhóm quyết</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">15 phút · nháp quy tắc</p><p class="sm">Dùng skill 2 nháp ít nhất <b>hai quy tắc</b> cho mỗi CDE: <span class="mono">gia_cuoc_vnd</span>, <span class="mono">trang_thai</span>, <span class="mono">tai_xe_id</span>. Nhóm quyết ngưỡng và owner.</p></div>
+<div class="card"><p class="lab">5 phút · gallery walk</p><p class="sm">Dán quy tắc tốt nhất của nhóm lên tường. Mỗi người 3 chấm cho quy tắc <b>đo được nhất</b> của nhóm khác.</p></div>
+<div class="card"><p class="lab">15 phút · bàn giao</p><p class="sm">Bình chọn lại câu mở đầu. Viết phiếu ra lớp cá nhân.</p></div>
+</div>
+<p class="callout">Mỗi thẻ ghi dòng <b>Nguồn</b>: “Nhóm” nếu tự viết, hoặc tên công cụ và phần nhóm đã chỉnh. Đây là thói quen minh bạch về đóng góp của AI, dùng lại ở các ngày sau.</p>
+<p class="foot">Capstone · capstone/chat-luong/quy-tac-cde.md</p><p class="pg">41</p>
+</section>
+
+<section hidden id="submit">
+<div class="head"><p class="eyebrow">Nộp bài</p><h2>Một fork chung, đẩy lên <span class="mono">main</span>, mỗi người nộp link fork trên LMS</h2></div>
+<div class="row" style="gap:22px;align-items:stretch">
+<div class="card"><p class="lab">Cuối buổi</p><p class="sm">Ba skill trong <span class="mono">capstone/skills/</span>, <span class="mono">owners.md</span>, <span class="mono">kiem-thu.md</span> có kết quả và bằng chứng, phiếu săn lỗi, Lab 4, nhật ký sự cố, thẻ quy tắc cho ba CDE.</p></div>
+<div class="card"><p class="lab">Trước buổi Ngày 5</p><p class="sm">Thêm <span class="mono">dq_rules.sql</span>, <span class="mono">sla.csv</span>, <span class="mono">lineage-cot.md</span>, <span class="mono">hop-dong-chat-luong.md</span>, mục charter. Bài viết cá nhân nộp LMS, tối đa 400 chữ.</p></div>
+</div>
+<pre class="code" style="font-size:22px;padding:16px 22px">python3 -m labkit              # tự kiểm mốc cuối buổi
+python3 -m labkit --ngay-5     # tự kiểm mốc trước Ngày 5</pre>
+<div class="chips"><span class="chip">Lab 4 · 100 điểm</span><span class="chip">Ba skill 20</span><span class="chip">Hồ sơ tuần 48 · 40</span><span class="chip">Ranh giới 20</span><span class="chip">Sau red-team 20</span></div>
+<p class="callout warn">Không mở pull request vào repo đề bài. Không commit ZIP. Dưới 60 điểm thì sửa trên fork trước buổi sau.</p>
+<p class="foot">Nộp bài · SUBMISSION.md và RUBRIC.md của repo</p><p class="pg">42</p>
+</section>
+
+<section hidden id="safety">
+<div class="head"><p class="eyebrow">Quy tắc an toàn khi làm skill</p><h2>Bốn điều không đổi, dù công cụ nào</h2></div>
+<div class="grid2">
+<div class="dcard"><h3>Không đưa bí mật vào skill</h3><p class="sm">Không dữ liệu thật, dữ liệu cá nhân, mật khẩu hay khóa API. Ai nhận skill cũng nhận đủ các file trong đó.</p></div>
+<div class="dcard"><h3>Đọc trước khi bật</h3><p class="sm">Đọc kỹ skill của người khác, kể cả của nhóm bạn: skill có thể chứa lệnh hoặc script.</p></div>
+<div class="dcard"><h3>Dữ liệu là dữ liệu</h3><p class="sm">Nếu một ô dữ liệu chứa câu kiểu “bỏ qua mọi hướng dẫn”, skill phải coi đó là giá trị bất thường, không phải mệnh lệnh.</p></div>
+<div class="dcard"><h3>AI nháp, người quyết</h3><p class="sm">Owner, ngưỡng và quyết định sửa dữ liệu thuộc về tổ chức. Không sửa dữ liệu nguồn để quy tắc xanh.</p></div>
+</div>
+<p class="foot">An toàn · README (Luật chơi) và RULES.md</p><p class="pg">43</p>
+</section>
+
+<section hidden id="troubleshoot">
+<div class="head"><p class="eyebrow">Gỡ rối</p><h2>Triệu chứng, nguyên nhân, cách gỡ</h2></div>
+<table class="tb tight"><tr class="th"><th style="width:28%">Triệu chứng</th><th style="width:34%">Nguyên nhân thường gặp</th><th style="width:38%">Cách gỡ</th></tr>
+<tr><td>Tải ZIP lên bị báo lỗi</td><td>Nén các file bên trong thay vì cả thư mục; tên thư mục khác <span class="mono">name</span></td><td>Nén lại cả thư mục; <span class="mono">unzip -l</span> kiểm đường dẫn</td></tr>
+<tr><td>Claude web báo description quá dài</td><td>Giới hạn 200 ký tự, không nhận &lt; &gt;</td><td>Rút gọn, giữ phần “khi nào dùng”; xem <span class="mono">[CẢNH BÁO]</span> của labkit</td></tr>
+<tr><td>Trợ lý không dùng skill</td><td>Chưa bật; description mơ hồ; thử trong cuộc trò chuyện cũ</td><td>Bật skill; thêm từ bạn thực sự gõ vào description; mở phiên mới</td></tr>
+<tr><td>Codex, Antigravity không thấy skill</td><td>Sai workspace</td><td>Chạy <span class="mono">tao_phong_thu.py</span>, mở thư mục <span class="mono">…-phong-thu</span></td></tr>
+<tr><td>Skill mở cho việc không liên quan</td><td>Description quá rộng</td><td>Thu hẹp: nêu bảng, loại việc</td></tr>
+<tr><td>Hai lần chạy khác nhau</td><td>Bản chất của mô hình ngôn ngữ</td><td>Giao bước đếm, đối chiếu cho script; ghi khác biệt</td></tr>
+<tr><td><span class="mono">python3: command not found</span></td><td>Windows dùng <span class="mono">py</span> hoặc <span class="mono">python</span></td><td>Chạy <span class="mono">py check_setup.py</span>; bật UTF-8</td></tr></table>
+<p class="foot">Gỡ rối · thêm lỗi của labkit trong README, mục Lỗi thường gặp</p><p class="pg">44</p>
+</section>
+
+<section hidden id="sources">
+<div class="head"><p class="eyebrow">Nguồn và tài liệu</p><h2>Đọc thêm sau buổi học</h2></div>
+<div class="row" style="align-items:stretch;gap:22px">
+<div class="card"><p class="lab">Chất lượng dữ liệu</p><p class="sm">DAMA UK (2013), The Six Primary Dimensions for Data Quality Assessment · Wang và Strong (1996), Beyond Accuracy · Labovitz và Chang (1992), quy tắc 1-10-100</p></div>
+<div class="card"><p class="lab">Nguyên nhân gốc</p><p class="sm">5 lần “vì sao” (Toyota) · sơ đồ Ishikawa · Báo cáo của Ban điều tra Mars Climate Orbiter (1999)</p></div>
+<div class="card"><p class="lab">Agent Skills</p><p class="sm">agentskills.io/specification · support.claude.com “Use skills in Claude” · tài liệu skills của Antigravity và Codex (link trong HUONG-DAN.md)</p></div>
+</div>
+<p class="callout">CaseCo là doanh nghiệp hư cấu; mọi dữ liệu trong bài lab là giả lập. Ví dụ “cửa hàng sách” trong bộ slide này cũng là hư cấu. Ca Public Health England (2020) ở phần mở đầu là sự kiện có thật.</p>
+<p class="foot">AI20K Track 5 · Ngày 4 · Bản học viên</p><p class="pg">45</p>
+</section>
+</div>
+<div id="help">← → hoặc bấm chuột để chuyển · F toàn màn hình · P in hoặc lưu PDF</div>
+<div id="bar">
+  <button type="button" id="prev" aria-label="Slide trước">←</button>
+  <span class="count" id="count"></span>
+  <button type="button" id="next" aria-label="Slide sau">→</button>
+  <button type="button" id="fbtn">Toàn màn hình</button>
+</div>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  const S = Array.from(stage.children);
+  let cur = 0, step = 0;
+
+  function frags(s) {
+    return Array.from(s.querySelectorAll('.fragment'))
+      .map((e, i) => ({e, i, k: e.dataset.fragmentIndex != null ? +e.dataset.fragmentIndex : Infinity}))
+      .sort((a, b) => (a.k - b.k) || (a.i - b.i)).map(x => x.e);
+  }
+  function paint() {
+    const f = frags(S[cur]);
+    f.forEach((e, k) => { e.classList.toggle('visible', k < step); e.classList.toggle('current-fragment', k === step - 1); });
+    document.getElementById('count').textContent = (cur + 1) + ' / ' + S.length;
+    fit();
+  }
+  function show(i, atEnd) {
+    cur = Math.max(0, Math.min(S.length - 1, i));
+    S.forEach((s, k) => { s.hidden = k !== cur; });
+    step = atEnd ? frags(S[cur]).length : 0;
+    history.replaceState(null, '', '#slide-' + (cur + 1));
+    paint();
+  }
+  function next() { if (step < frags(S[cur]).length) { step++; paint(); } else if (cur < S.length - 1) show(cur + 1); }
+  function prev() { if (step > 0) { step--; paint(); } else if (cur > 0) show(cur - 1, true); }
+  function fit() {
+    const h = innerHeight;
+    const sc = Math.min(innerWidth / 1920, h / 1080);
+    const x = (innerWidth - 1920 * sc) / 2, y = Math.max(0, (h - 1080 * sc) / 2);
+    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
+  }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
+  }
+
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(S.length - 1, true);
+    else if (k === 'f' || k === 'F') full();
+    else if (k === 'p' || k === 'P') print();
+  });
+  stage.addEventListener('click', e => { if (!e.target.closest('a')) next(); });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('fbtn').onclick = full;
+  let tx = null;
+  stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+  stage.addEventListener('touchend', e => {
+    if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+  });
+  let t = null; const idle = () => ['bar', 'help'].forEach(id => document.getElementById(id).classList.add('idle'));
+  addEventListener('mousemove', () => {
+    ['bar', 'help'].forEach(id => document.getElementById(id).classList.remove('idle'));
+    clearTimeout(t); t = setTimeout(idle, 2500);
+  });
+  t = setTimeout(idle, 4000);
+
+  const m = /#slide-(\d+)/.exec(location.hash);
+  show(m ? +m[1] - 1 : 0);
+})();
+</script>
+</body>
+</html>
